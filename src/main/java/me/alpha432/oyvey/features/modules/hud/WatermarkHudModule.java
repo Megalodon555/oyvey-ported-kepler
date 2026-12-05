@@ -21,7 +21,7 @@ public class WatermarkHudModule extends HudModule {
     @Override
     protected void render(Render2DEvent e) {
         super.render(e);
-        String watermarkString = "{global} %s {} %s";
+        String watermarkString = "{global} %s Keplerqq {} %s";
         if (fullVersion.getValue() && BuildConfig.USING_GIT) {
             watermarkString += "/" + BuildConfig.BRANCH + "-" + BuildConfig.HASH;
         }

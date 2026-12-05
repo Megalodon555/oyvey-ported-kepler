@@ -13,7 +13,7 @@ import static me.alpha432.oyvey.util.traits.Util.EVENT_BUS;
 public class Setting<T> {
     private final String name;
     private final T defaultValue;
-    private T value;
+    private volatile T value;
     private T plannedValue;
     private T min;
     private T max;

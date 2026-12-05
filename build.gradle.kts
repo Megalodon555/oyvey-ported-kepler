@@ -67,6 +67,13 @@ tasks.withType<JavaCompile>().configureEach {
     dependsOn("generateBuildConfig")
 }
 
+tasks.jar {
+    from("Spear/LICENSE") {
+        into("META-INF/licenses")
+        rename { "spear-tech-GPL-3.0.txt" }
+    }
+}
+
 java {
     sourceCompatibility = JavaVersion.VERSION_21
     targetCompatibility = JavaVersion.VERSION_21

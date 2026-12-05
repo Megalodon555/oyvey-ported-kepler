@@ -22,10 +22,12 @@ import me.alpha432.oyvey.features.modules.combat.KillAura2Module;
 import me.alpha432.oyvey.features.modules.movement.BlinkModule;
 import me.alpha432.oyvey.features.modules.movement.GuiMoveModule;
 import me.alpha432.oyvey.features.modules.combat.SurroundModule;
+import me.alpha432.oyvey.features.modules.combat.SpearAuraModule;
 import me.alpha432.oyvey.features.modules.combat.CrystalAuraModule;
 import me.alpha432.oyvey.features.modules.movement.JesusModule;
 import me.alpha432.oyvey.features.modules.hud.ArrayListHudModule;
 import me.alpha432.oyvey.features.modules.hud.CoordinatesHudModule;
+import me.alpha432.oyvey.features.modules.hud.SpearStatusHudModule;
 import me.alpha432.oyvey.features.modules.hud.WatermarkHudModule;
 import me.alpha432.oyvey.features.modules.misc.AntiVanishModule;
 import me.alpha432.oyvey.features.modules.misc.AutoSignModule;
@@ -59,6 +61,7 @@ public class ModuleManager implements Jsonable, Util {
     public void init() {
         register(new WatermarkHudModule());
         register(new CoordinatesHudModule());
+        register(new SpearStatusHudModule());
         register(new ArrayListHudModule());
         register(new HudEditorModule());
         register(new ClickGuiModule());
@@ -81,6 +84,7 @@ public class ModuleManager implements Jsonable, Util {
         register(new SurroundModule());
         register(new JesusModule());
         register(new CrystalAuraModule());
+        register(new SpearAuraModule());
         register(new AntiVanishModule());
         register(new AutoExtinguishModule());
         register(new AutoSignModule());

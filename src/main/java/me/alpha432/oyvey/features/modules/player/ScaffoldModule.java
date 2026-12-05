@@ -129,8 +129,13 @@ public class ScaffoldModule extends Module {
     }
 
     private Result findBlock(BlockPos pos, Set<String> selectedBlocks) {
+        ItemStack held = mc.player.getMainHandItem();
+        if (validBlock(held, pos, selectedBlocks)) {
+            return new Result(InventoryUtil.selected(), held, ResultType.HOTBAR);
+        }
+
         return InventoryUtil.find((stack, scope) -> InventoryUtil.HOTBAR_SCOPE.contains(scope)
-                && (autoSwitch.getValue() || scope == ResultType.OFFHAND || stack == mc.player.getMainHandItem())
+                && (autoSwitch.getValue() || scope == ResultType.OFFHAND)
                 && validBlock(stack, pos, selectedBlocks));
     }
 

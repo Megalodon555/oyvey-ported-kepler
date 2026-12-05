@@ -239,6 +239,18 @@ public class RenderUtil implements Util {
         Layers.lines().draw(bufferBuilder.buildOrThrow());
     }
 
+    public static void drawLine(PoseStack stack, Vec3 start, Vec3 end, Color color, float lineWidth) {
+        Vec3 camera = mc.getEntityRenderDispatcher().camera.position();
+        Vec3 from = start.subtract(camera);
+        Vec3 to = end.subtract(camera);
+        if (from.distanceToSqr(to) <= 1.0E-12) return;
+
+        BufferBuilder buffer = Tesselator.getInstance()
+                .begin(VertexFormat.Mode.LINES, DefaultVertexFormat.POSITION_COLOR_NORMAL_LINE_WIDTH);
+        addLine(buffer, stack.last(), color.getRGB(), lineWidth, from.x, from.y, from.z, to.x, to.y, to.z);
+        Layers.lines().draw(buffer.buildOrThrow());
+    }
+
     private static void addLine(BufferBuilder buf, PoseStack.Pose pose, int color, float lineWidth,
                                 double x1, double y1, double z1, double x2, double y2, double z2) {
         float nx = (float) (x2 - x1);
