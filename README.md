@@ -10,7 +10,7 @@ OyVey is a Fabric client for Minecraft 1.21.11 with ports from Meteor Client and
 - **SpearStatus (HUD):** Shows attack charge, current range, and Lunge enchantment level. Enable and position it in the HUD Editor.
 - **Scaffold:** Uses the block in your main hand first if it passes the block filter and placement checks. Switch to another valid block to build with it immediately. With a sword or other non-block item in your main hand, Scaffold keeps its existing offhand and hotbar fallback, respecting **AutoSwitch**.
 - **One Shot:** Supports a minimum attack-damage value or a damage multiplier. It uses Spear Tech's attack-damage attribute hook for the local player in singleplayer and multiplayer. On remote servers, the server still determines the damage dealt.
-- **Watermark:** Defaults to `OyVey Keplerqq 1.3`. The **Text** setting changes the `OyVey` part; `Keplerqq` stays visible.
+- **Watermark:** Defaults to `OyVey Keplerqq 1.3`. The **Text** setting changes the `OyVey` part; `Keplerqq` stays visible, because i'm the best.
 
 ## Modules
 
