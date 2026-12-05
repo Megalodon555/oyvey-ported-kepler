@@ -39,5 +39,5 @@ Use Java 21 and run `.\gradlew-safe.bat remapJar` on Windows. The installable mo
 - Velocity and Scaffold: [Meteor Client](https://github.com/MeteorDevelopment/meteor-client), copyright Meteor Development.
 - AntiVanish, AutoExtinguish, AutoWither and TreeAura: [Meteor Rejects](https://github.com/AntiCope/meteor-rejects).
 - AutoSign and NewChunks: [Trouser Streak](https://github.com/etianl/Trouser-Streak), with upstream work from [Meteor Tweaks](https://github.com/Declipsonator/Meteor-Tweaks) (AutoSign, copyright 2022 Meteor Tweaks) and [BleachHack](https://github.com/BleachDrinker420/BleachHack) (NewChunks).
-- SpearAura and SpearStatus: [Spear Tech](Spear/README.md).
+- SpearAura and SpearStatus: [Spear Tech]([Spear/README.md](https://github.com/0-exe/SpearTech-updated)).
 - Module porting and integration: keplerqq.
