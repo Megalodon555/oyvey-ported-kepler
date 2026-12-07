@@ -14,6 +14,7 @@ public class Slider extends Button {
     private final Number min;
     private final Number max;
     private final double difference;
+    private final double precisionScale;
 
     public Setting<Number> setting;
 
@@ -24,9 +25,10 @@ public class Slider extends Button {
     public Slider(Setting<Number> setting) {
         super(setting.getName());
         this.setting = setting;
-        this.min = setting.getMin();
-        this.max = setting.getMax();
+        this.min = setting.getSliderMin();
+        this.max = setting.getSliderMax();
         this.difference = max.doubleValue() - min.doubleValue();
+        this.precisionScale = Math.pow(10, setting.getSliderPrecision());
         this.width = 15;
     }
 
@@ -106,7 +108,7 @@ public class Slider extends Button {
         if (Character.isDigit(c)) return true;
 
         return switch (c) {
-            case '-' -> (text.isEmpty() && min.doubleValue() < 0) || last == 'e';
+            case '-' -> (text.isEmpty() && setting.getMin().doubleValue() < 0) || last == 'e';
             case '.' -> !(setting.getValue() instanceof Integer) && !text.contains(".") && exponent == -1;
             case 'e' -> exponent == -1 && Character.isDigit(last);
             default -> false;
@@ -120,6 +122,8 @@ public class Slider extends Button {
                 return;
             }
 
+            Number min = setting.getMin();
+            Number max = setting.getMax();
             if (setting.getValue() instanceof Integer) {
                 double value = Double.parseDouble(input);
 
@@ -181,9 +185,9 @@ public class Slider extends Button {
         double result = min.doubleValue() + difference * percent;
 
         if (setting.getValue() instanceof Double) {
-            setting.setValue(Math.round(result * 10.0) / 10.0);
+            setting.setValue(Math.round(result * precisionScale) / precisionScale);
         } else if (setting.getValue() instanceof Float) {
-            setting.setValue((float) (Math.round(result * 10.0) / 10.0));
+            setting.setValue((float) (Math.round(result * precisionScale) / precisionScale));
         } else if (setting.getValue() instanceof Integer) {
             setting.setValue((int) Math.round(result));
         }

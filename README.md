@@ -1,8 +1,13 @@
 ![UI Preview](images/ui1.3.jpg)
 
-# OyVey 1.3
+# OyVey 1.4
 
 OyVey is a Fabric client for Minecraft 1.21.11 with ports from Meteor Client and its add-ons and a configurable enabled-module list.
+
+## What's new in 1.4
+
+- Added **ElytraFly** to **Movement**, ported from Meteor Client with four modes: **Vanilla** (default), **Packet**, **Pitch40**, and **Bounce**.
+- Right-click **ElytraFly** to find all 35 original settings under **General**, **Inventory**, and **Autopilot**. Scroll to reach the lower settings.
 
 ## What's new in 1.3
 
@@ -10,7 +15,7 @@ OyVey is a Fabric client for Minecraft 1.21.11 with ports from Meteor Client and
 - **SpearStatus (HUD):** Shows attack charge, current range, and Lunge enchantment level. Enable and position it in the HUD Editor.
 - **Scaffold:** Uses the block in your main hand first if it passes the block filter and placement checks. Switch to another valid block to build with it immediately. With a sword or other non-block item in your main hand, Scaffold keeps its existing offhand and hotbar fallback, respecting **AutoSwitch**.
 - **One Shot:** Supports a minimum attack-damage value or a damage multiplier. It uses Spear Tech's attack-damage attribute hook for the local player in singleplayer and multiplayer. On remote servers, the server still determines the damage dealt.
-- **Watermark:** Defaults to `OyVey Keplerqq 1.3`. The **Text** setting changes the `OyVey` part; `Keplerqq` stays visible, because i'm the best.
+- **Watermark:** Defaults to `OyVey Keplerqq 1.3`. The **Text** setting changes the `OyVey` part; `Keplerqq` stays visible.
 
 ## Modules
 
@@ -31,13 +36,13 @@ Open **HUD Editor** and enable **ArrayList** in the **Hud** panel. Drag the list
 
 ### Building
 
-Use Java 21 and run `.\gradlew-safe.bat remapJar` on Windows. The installable mod is `build/libs/oyvey-1.3.jar`.
+Use Java 21 and run `.\gradlew-safe.bat remapJar` on Windows. The installable mod is `build/libs/oyvey-1.4.jar`.
 
 ## Credits
 
 - Base client: [OyVey Ported](https://github.com/mioclient/oyvey-ported).
-- Velocity and Scaffold: [Meteor Client](https://github.com/MeteorDevelopment/meteor-client), copyright Meteor Development.
+- Velocity, Scaffold, and ElytraFly: [Meteor Client](https://github.com/MeteorDevelopment/meteor-client), copyright Meteor Development. ElytraFly's Bounce mode is based on [Elytra Recast](https://github.com/InLieuOfLuna/elytra-recast) by Luna.
 - AntiVanish, AutoExtinguish, AutoWither and TreeAura: [Meteor Rejects](https://github.com/AntiCope/meteor-rejects).
 - AutoSign and NewChunks: [Trouser Streak](https://github.com/etianl/Trouser-Streak), with upstream work from [Meteor Tweaks](https://github.com/Declipsonator/Meteor-Tweaks) (AutoSign, copyright 2022 Meteor Tweaks) and [BleachHack](https://github.com/BleachDrinker420/BleachHack) (NewChunks).
-- SpearAura and SpearStatus: [Spear Tech]([Spear/README.md](https://github.com/0-exe/SpearTech-updated)).
+- SpearAura and SpearStatus: [Spear Tech](Spear/README.md).
 - Module porting and integration: keplerqq.

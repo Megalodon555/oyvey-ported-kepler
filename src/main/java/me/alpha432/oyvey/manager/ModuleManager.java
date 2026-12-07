@@ -20,6 +20,7 @@ import me.alpha432.oyvey.features.modules.combat.KeyPearlModule;
 import me.alpha432.oyvey.features.modules.combat.AutoTotemModule;
 import me.alpha432.oyvey.features.modules.combat.KillAura2Module;
 import me.alpha432.oyvey.features.modules.movement.BlinkModule;
+import me.alpha432.oyvey.features.modules.movement.ElytraFlyModule;
 import me.alpha432.oyvey.features.modules.movement.GuiMoveModule;
 import me.alpha432.oyvey.features.modules.combat.SurroundModule;
 import me.alpha432.oyvey.features.modules.combat.SpearAuraModule;
@@ -77,6 +78,7 @@ public class ModuleManager implements Jsonable, Util {
         register(new KeyPearlModule());
         register(new KillAuraModule());
         register(new FastAccelModule());
+        register(new ElytraFlyModule());
         register(new AutoTotemModule());
         register(new KillAura2Module());
         register(new BlinkModule());

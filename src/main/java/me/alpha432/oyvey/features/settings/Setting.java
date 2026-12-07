@@ -20,6 +20,7 @@ public class Setting<T> {
     private boolean hasRestriction;
     private Predicate<T> visibility;
     private String description;
+    private String group;
     private Feature feature;
 
     public Setting(String name, T defaultValue) {
@@ -151,6 +152,18 @@ public class Setting<T> {
         return this.max;
     }
 
+    public T getSliderMin() {
+        return getMin();
+    }
+
+    public T getSliderMax() {
+        return getMax();
+    }
+
+    public int getSliderPrecision() {
+        return 1;
+    }
+
     public void setMax(T max) {
         this.max = max;
     }
@@ -237,6 +250,14 @@ public class Setting<T> {
 
     public String getDescription() {
         return Objects.requireNonNullElse(this.description, "");
+    }
+
+    public String getGroup() {
+        return group;
+    }
+
+    public void setGroup(String group) {
+        this.group = group;
     }
 
     public boolean isNumberSetting() {

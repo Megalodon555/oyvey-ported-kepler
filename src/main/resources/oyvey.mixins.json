@@ -11,6 +11,7 @@
     "entity.MixinClientPlayerEntity",
     "entity.MixinEntity",
     "entity.MixinFishingHook",
+    "entity.MixinLivingEntityElytraFly",
     "entity.MixinLivingEntitySpear",
     "entity.MixinPiercingWeapon",
     "entity.MixinPlayerSpear",

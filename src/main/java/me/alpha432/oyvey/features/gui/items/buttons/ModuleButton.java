@@ -10,6 +10,7 @@ import net.minecraft.sounds.SoundEvents;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class ModuleButton
         extends Button {
@@ -27,7 +28,12 @@ public class ModuleButton
     public void initSettings() {
         ArrayList<Item> newItems = new ArrayList<>();
         if (!this.module.getSettings().isEmpty()) {
+            String group = null;
             for (Setting<?> setting : this.module.getSettings()) {
+                if (!Objects.equals(group, setting.getGroup())) {
+                    group = setting.getGroup();
+                    if (group != null) newItems.add(new GroupHeading(group));
+                }
                 if (setting.getValue() instanceof Boolean && !setting.getName().equals("Enabled")) {
                     newItems.add(new BooleanButton((Setting<Boolean>) setting));
                 }
@@ -151,5 +157,17 @@ public class ModuleButton
     @Override
     public boolean getState() {
         return this.module.isEnabled();
+    }
+
+    private static final class GroupHeading extends Item {
+        private GroupHeading(String name) {
+            super(name);
+            height = 11;
+        }
+
+        @Override
+        public void drawScreen(GuiGraphics context, int mouseX, int mouseY, float partialTicks) {
+            drawString(context, getName(), x + 2, y + 2, 0xFFA8A8A8);
+        }
     }
 }

@@ -3,12 +3,14 @@ package me.alpha432.oyvey.mixin.network;
 import me.alpha432.oyvey.OyVey;
 import me.alpha432.oyvey.event.impl.network.ChatEvent;
 import me.alpha432.oyvey.features.modules.misc.AntiVanishModule;
+import me.alpha432.oyvey.features.modules.movement.ElytraFlyModule;
 import me.alpha432.oyvey.features.modules.player.VelocityModule;
 import me.alpha432.oyvey.features.modules.render.NewChunksModule;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockUpdatePacket;
 import net.minecraft.network.protocol.game.ClientboundExplodePacket;
 import net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket;
+import net.minecraft.network.protocol.game.ClientboundPlayerPositionPacket;
 import net.minecraft.network.protocol.game.ClientboundSectionBlocksUpdatePacket;
 import net.minecraft.network.protocol.game.ClientboundSystemChatPacket;
 import net.minecraft.world.entity.Entity;
@@ -27,6 +29,13 @@ import static me.alpha432.oyvey.util.traits.Util.EVENT_BUS;
 
 @Mixin(ClientPacketListener.class)
 public class MixinClientPacketListener {
+    @Inject(method = "handleMovePlayer", at = @At("TAIL"))
+    private void observePositionCorrection(ClientboundPlayerPositionPacket packet, CallbackInfo ci) {
+        var player = mc.player;
+        ElytraFlyModule module = ElytraFlyModule.activeFor(player);
+        if (module != null) module.onPositionCorrection(player);
+    }
+
     @Redirect(method = "handleSetEntityMotion", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;lerpMotion(Lnet/minecraft/world/phys/Vec3;)V"))
     private void scaleEntityMotion(Entity entity, Vec3 incoming) {
         VelocityModule velocity = VelocityModule.activeFor(entity);
